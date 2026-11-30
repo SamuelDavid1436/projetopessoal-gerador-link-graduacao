@@ -121,11 +121,12 @@ MESES = [
 # TRAVADAS (fixas) entre esse mês/ano mínimo e o máximo — sempre a mesma
 # quantidade de blocos de coluna no arquivo, independente do aluno. Mude
 # aqui quando precisar avançar o período (ex: virou o ano, agora é de
-# Janeiro a Dezembro/2027).
+# Janeiro a Dezembro/2027). O limite máximo vale também pra captura: o
+# programa não lê nem gera link de parcelas depois dele.
 MES_MINIMO_RELATORIO = "Junho"
 ANO_MINIMO_RELATORIO = "2026"
-MES_MAXIMO_RELATORIO = "Dezembro"
-ANO_MAXIMO_RELATORIO = "2026"
+MES_MAXIMO_RELATORIO = "Janeiro"
+ANO_MAXIMO_RELATORIO = "2027"
 
 # ---------------------------------------------------------------------------
 # Seletores — Página de LISTA (busca por RA)

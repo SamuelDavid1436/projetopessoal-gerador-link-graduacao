@@ -1078,12 +1078,15 @@ class CrmClient:
     def capturar_parcelas_a_partir_de(
         self, mes_minimo: str, ano_minimo,
         mes_ja_gerado: str = None, ano_ja_gerado=None, link_ja_gerado: str = None,
+        mes_maximo: str = None, ano_maximo=None,
     ) -> list:
         """
         Varre TODAS as linhas já carregadas da grade 'Todos os Extratos' e
         devolve uma lista de dicionários — um por parcela — com as colunas
         confirmadas, para toda competência >= mes_minimo/ano_minimo (ex:
-        Junho/2026 em diante). Devolve ordenado do mês mais ANTIGO pro mais
+        Junho/2026 em diante) e, se informado, <= mes_maximo/ano_maximo (ex:
+        Janeiro/2027) — parcelas depois do máximo são ignoradas (nem entram
+        no relatório nem têm link gerado). Devolve ordenado do mês mais ANTIGO pro mais
         NOVO (Junho antes de Julho, etc).
 
         Pra CADA mês encontrado que ainda não esteja Pago/Negociado,
@@ -1113,6 +1116,12 @@ class CrmClient:
             idx_mes_min = config.MESES.index(mes_minimo)
         except ValueError:
             idx_mes_min = 0
+
+        # teto opcional (mes_maximo/ano_maximo): sem ele, não há limite superior
+        try:
+            limite_max = (int(str(ano_maximo).strip()), config.MESES.index(mes_maximo))
+        except (TypeError, ValueError):
+            limite_max = None
 
         try:
             self.wait.until(EC.presence_of_element_located((By.CSS_SELECTOR, config.SELETOR_GRID_EXTRATOS)))
@@ -1146,6 +1155,8 @@ class CrmClient:
                 idx_mes_linha = config.MESES.index(competencia)
                 if (ano_linha, idx_mes_linha) < (ano_min, idx_mes_min):
                     continue  # mais antigo que o mínimo configurado -- ignora
+                if limite_max is not None and (ano_linha, idx_mes_linha) > limite_max:
+                    continue  # mais novo que o máximo configurado -- ignora
 
                 texto_parcela = self._valor_celula(linha, config.COL_PARCELA).strip()
                 numero_parcela = int(texto_parcela) if texto_parcela.isdigit() else -1
@@ -1677,6 +1688,7 @@ class CrmClient:
                     config.MES_MINIMO_RELATORIO, config.ANO_MINIMO_RELATORIO,
                     mes_ja_gerado=mes_reutilizavel, ano_ja_gerado=ano_reutilizavel,
                     link_ja_gerado=link_reutilizavel,
+                    mes_maximo=config.MES_MAXIMO_RELATORIO, ano_maximo=config.ANO_MAXIMO_RELATORIO,
                 )
                 registro["_relatorio_consultado"] = True
             except Exception as erro:  # pylint: disable=broad-except

@@ -60,7 +60,7 @@ AAAA-MM-DD_HH-MM-SS/` com três arquivos, **cada um em CSV (separado por
 | Arquivo | Conteúdo |
 |---|---|
 | `resultado` | Resumo técnico, uma linha por RA: RA, perfil, CPF, nome, celular, e-mail, curso, situação, mensalidade encontrada, competência, ano, valor atualizado, **vencimento**, dados de pagamento, link, data/hora do link, resultado e status da consulta. É a base do botão *Reprocessar erros*. |
-| `relatorio_meses` | Visão completa, uma linha por aluno. Colunas: `RA`, `Nome`, `CPF`, `Telefone`, `Situação` e, para **cada mês de junho a dezembro**, quatro colunas: `<Mês> - Situacao Mensalidade`, `<Mês> - Valor Pago`, `<Mês> - Vencimento` e `<Mês> - Link Pagamento`. |
+| `relatorio_meses` | Visão completa, uma linha por aluno. Colunas: `RA`, `Nome`, `CPF`, `Telefone`, `Situação` e, para **cada mês de junho/2026 a janeiro/2027**, quatro colunas: `<Mês> - Situacao Mensalidade`, `<Mês> - Valor Pago`, `<Mês> - Vencimento` e `<Mês> - Link Pagamento`. |
 | `base_disparo` | Arquivo enxuto para disparo, uma linha por aluno. Colunas: `RA`, `CPF`, `Nome`, `Telefone`, `MÊS`, `Vencimento` e o link (`<Mês> - Link Pagamento`). |
 
 ### Regra do link (`base_disparo`)
@@ -73,7 +73,7 @@ AAAA-MM-DD_HH-MM-SS/` com três arquivos, **cada um em CSV (separado por
   válido no cadastro, o aluno continua na base, com o campo em branco.
 - Faturas **pagas** ou **negociadas** não geram link; o vencimento delas
   aparece só no `relatorio_meses`.
-- O período do `relatorio_meses` (hoje junho a dezembro/2026) é ajustado em
+- O período do `relatorio_meses` (hoje junho/2026 a janeiro/2027) é ajustado em
   `config.py` (`MES_MINIMO_RELATORIO` ... `ANO_MAXIMO_RELATORIO`).
 
 ## Funcionalidades
